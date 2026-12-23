@@ -69,28 +69,37 @@
     /* RSVP */
     .rsvp { margin: 3.0rem auto 0; }
     .rsvp label { display: block; font-size: 2.6rem; line-height: 1; margin-bottom: 0.5rem; }
-    .field { position: relative; width: min(100%, 18rem); margin: 0 auto; }
+    /* The box border sits on .field, so the input and the send button share it side by side
+       and typed text can never slide underneath the button. */
+    .field {
+      display: flex;
+      width: min(100%, 18rem);
+      margin: 0 auto;
+      border: 2px solid var(--ink);
+      background: var(--bg);
+    }
+    .field:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
     .field input {
-      width: 100%;
+      flex: 1 1 auto;
+      min-width: 0;
       padding: 0.45rem 0.5rem;
       font: inherit;
       font-size: 1.75rem;       /* must stay 16px+ or iPhones zoom in on tap */
       text-transform: none;
       text-align: center;
       color: var(--ink);
-      background: var(--bg);
-      border: 2px solid var(--ink);
+      background: transparent;
+      border: 0;
       border-radius: 0;
+      outline: none;
       -webkit-appearance: none;
       appearance: none;
     }
-    .field input:not(:placeholder-shown) { padding-right: 4rem; text-align: left; }
+    .field input:not(:placeholder-shown) { text-align: left; }
     .field input::placeholder { color: var(--muted); opacity: 1; }
-    .field input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     .field button {
       display: none;
-      position: absolute;
-      top: 2px; right: 2px; bottom: 2px;
+      flex: 0 0 auto;
       padding: 0 0.7rem;
       font: inherit;
       font-size: 1.3rem;
@@ -100,7 +109,7 @@
       cursor: pointer;
     }
     .field input:not(:placeholder-shown) + button { display: block; }
-    .field button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .field button:focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
     .field button:disabled { opacity: 0.6; }
     .status { min-height: 1.3em; margin: 0.6rem 0 0; font-size: 1.2rem; line-height: 1.3; }
     .status.ok { color: var(--ok); }
@@ -110,13 +119,15 @@
     /* Details: always one line, shrinking to fit narrow phones */
     .details {
       width: fit-content;
-      margin: 2.25rem auto 2.5rem;
+      margin: 3rem auto 2rem;
       white-space: pre;
       font-size: min(2.2rem, calc((100vw - 3rem) / 10.5));
     }
+    .details + .rsvp { margin-top: 0; }
 
     /* Body copy */
     .copy {
+      margin-top: 2.5rem;
       text-align: justify;
       hyphens: auto;
       -webkit-hyphens: auto;
@@ -148,6 +159,7 @@
       background: var(--logo-tile);
       border-radius: 8px;
     }
+    .logos img[src="logos/sdsl2.png"] { transform: scale(2.5); }
     @media (prefers-color-scheme: dark) { .logos img { padding: 0.4rem; } }
 
     /* Footer */
@@ -164,6 +176,8 @@
   <main>
     <h1 aria-label="the link"><span>the</span><span>link<span class="cursor" aria-hidden="true">_</span></span></h1>
 
+    <p class="details"><time datetime="2027-01-22">fri jan 22</time>   5pm - 8pm   jcl 298</p>
+
     <form class="rsvp" novalidate>
       <label for="email-top">rsvp</label>
       <div class="field">
@@ -173,8 +187,6 @@
       <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="status" role="status" aria-live="polite"></p>
     </form>
-
-    <p class="details"><time datetime="2027-01-22">fri jan 22</time>   5pm - 8pm   jcl 298</p>
 
     <div class="copy">
       <p>Calling all computing and tech enthusiasts! Come plug into community and opportunity at The Link, a relaxed gathering hosted by the Department of Computer Science for anyone interested in computing. All are welcome to hang out and connect at John Crerar Library: share interests, join a project, get some work done, or just chill with friends. And yes, there will be food!</p>
@@ -188,8 +200,8 @@
       <li><img src="logos/ai-uchicago.png" alt="AI @ UChicago"></li>
       <li><img src="logos/dds.webp" alt="Derivatives of Data Science"></li>
       <li><img src="logos/sacnas.png" alt="Society for the Advancement of Chicanos and Native Americans in Science"></li>
-      <li><img src="logos/grit.png" alt="Graduate Recruitment Initiative Team"></li>
-      <li><img src="logos/sdsl.png" alt="Spatial Data Science Lab"></li>
+      <li><img src="logos/grit2.png" alt="Graduate Recruitment Initiative Team"></li>
+      <li><img src="logos/sdsl2.png" alt="Spatial Data Science Lab"></li>
     </ul>
 
     <form class="rsvp" novalidate>

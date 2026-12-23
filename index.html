@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>the link | UChicago CS</title>
-  <meta name="description" content="Hack Night: a relaxed gathering for anyone interested in computing, hosted by the UChicago Department of Computer Science. Fri Jan 22, 5–8pm, JCL 298.">
+  <title>the link | UChicago Computer Science</title>
+  <meta name="description" content="The Link: a relaxed gathering for anyone interested in computing, hosted by the UChicago Department of Computer Science. Fri Jan 22, 5–8pm, JCL 298.">
   <style>
     /* "Computer says no" by Christian Munk, CC BY-SA 3.0 */
     @font-face {
-      font-family: "TheLink";
+      font-family: "HackNight";
       src: url("fonts/computer-says-no.woff2") format("woff2"),
            url("fonts/computer-says-no.otf") format("opentype");
       font-display: swap;
@@ -41,7 +41,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "TheLink", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-family: "HackNight", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
       text-transform: lowercase;
     }
     main {
@@ -57,7 +57,7 @@
       margin: 0;
       text-align: left;
       font-weight: 400;
-      font-size: clamp(6rem, 44vw, 11rem);
+      font-size: min(44vw, 11rem);
       line-height: 1.00;
       letter-spacing: -0.02em;
     }
@@ -109,7 +109,8 @@
 
     /* Details: always one line, shrinking to fit narrow phones */
     .details {
-      margin: 2.25rem 0 2.5rem;
+      width: fit-content;
+      margin: 2.25rem auto 2.5rem;
       white-space: pre;
       font-size: min(2.2rem, calc((100vw - 3rem) / 10.5));
     }
@@ -161,7 +162,7 @@
 </head>
 <body>
   <main>
-    <h1 aria-label="hack night"><span>the</span><span>link<span class="cursor" aria-hidden="true">_</span></span></h1>
+    <h1 aria-label="the link"><span>the</span><span>link<span class="cursor" aria-hidden="true">_</span></span></h1>
 
     <form class="rsvp" novalidate>
       <label for="email-top">rsvp</label>
@@ -210,6 +211,32 @@
       <p class="credit">font: computer says no by christian munk, <a href="https://creativecommons.org/licenses/by-sa/3.0/">cc by-sa 3.0</a></p>
     </footer>
   </main>
+
+  <script>
+    // Shrink the headline and date line if they'd run past the screen edge.
+    // Measures the real rendered width, so it works with any font, even a fallback.
+    function fitToWidth(el) {
+      el.style.fontSize = "";                       // start from the CSS size
+      const available = el.parentElement.clientWidth
+        - parseFloat(getComputedStyle(el.parentElement).paddingLeft)
+        - parseFloat(getComputedStyle(el.parentElement).paddingRight);
+      const width = el.getBoundingClientRect().width;
+      if (width > available) {
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = Math.floor(size * (available / width) * 0.98) + "px";
+      }
+    }
+    function fitAll() {
+      document.querySelectorAll("h1, .details").forEach(fitToWidth);
+    }
+    fitAll();
+    document.fonts.ready.then(fitAll);              // re-check once the font arrives
+    let resizeFrame;
+    window.addEventListener("resize", () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(fitAll);
+    });
+  </script>
 
   <script>
     // EDIT: paste your Google Form's values here.

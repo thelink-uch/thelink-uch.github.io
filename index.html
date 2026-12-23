@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>the link | UChicago CS</title>
+  <meta name="description" content="Hack Night: a relaxed gathering for anyone interested in computing, hosted by the UChicago Department of Computer Science. Fri Jan 22, 5–8pm, JCL 298.">
+  <style>
+    /* "Computer says no" by Christian Munk, CC BY-SA 3.0 */
+    @font-face {
+      font-family: "TheLink";
+      src: url("fonts/computer-says-no.woff2") format("woff2"),
+           url("fonts/computer-says-no.otf") format("opentype");
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --ink: #000000;
+      --muted: #8a8a8a;
+      --ok: #1d6a3a;
+      --err: #b00020;
+      --logo-tile: transparent;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --ink: #ffffff;
+        --muted: #9a9a9a;
+        --ok: #8fd6a8;
+        --err: #ff8a9a;
+        --logo-tile: #ffffff;   /* keeps dark logos visible on a dark page */
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "TheLink", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      text-transform: lowercase;
+    }
+    main {
+      max-width: 26rem;
+      margin: 0 auto;
+      padding: calc(3.5rem + env(safe-area-inset-top)) 1.5rem calc(2.5rem + env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    /* Headline */
+    h1 {
+      display: inline-block;
+      margin: 0;
+      text-align: left;
+      font-weight: 400;
+      font-size: clamp(6rem, 44vw, 11rem);
+      line-height: 1.00;
+      letter-spacing: -0.02em;
+    }
+    h1 > span { display: block; white-space: nowrap; }
+    .cursor { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+    /* RSVP */
+    .rsvp { margin: 3.0rem auto 0; }
+    .rsvp label { display: block; font-size: 2.6rem; line-height: 1; margin-bottom: 0.5rem; }
+    .field { position: relative; width: min(100%, 18rem); margin: 0 auto; }
+    .field input {
+      width: 100%;
+      padding: 0.45rem 0.5rem;
+      font: inherit;
+      font-size: 1.75rem;       /* must stay 16px+ or iPhones zoom in on tap */
+      text-transform: none;
+      text-align: center;
+      color: var(--ink);
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .field input:not(:placeholder-shown) { padding-right: 4rem; text-align: left; }
+    .field input::placeholder { color: var(--muted); opacity: 1; }
+    .field input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .field button {
+      display: none;
+      position: absolute;
+      top: 2px; right: 2px; bottom: 2px;
+      padding: 0 0.7rem;
+      font: inherit;
+      font-size: 1.3rem;
+      color: var(--bg);
+      background: var(--ink);
+      border: 0;
+      cursor: pointer;
+    }
+    .field input:not(:placeholder-shown) + button { display: block; }
+    .field button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .field button:disabled { opacity: 0.6; }
+    .status { min-height: 1.3em; margin: 0.6rem 0 0; font-size: 1.2rem; line-height: 1.3; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Details: always one line, shrinking to fit narrow phones */
+    .details {
+      margin: 2.25rem 0 2.5rem;
+      white-space: pre;
+      font-size: min(2.2rem, calc((100vw - 3rem) / 10.5));
+    }
+
+    /* Body copy */
+    .copy {
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      text-transform: none;
+      font-size: 1.2rem;
+      line-height: 1.75;
+      padding: 0 0.5rem;
+    }
+    .copy p { margin: 0 0 1.75rem; }
+
+    /* Logos: 3 per row, a short last row centers itself */
+    .logos {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.75rem 4%;
+      margin: 2.5rem 0 3.5rem;
+      padding: 0;
+    }
+    .logos li { flex: 0 0 29%; }
+    .logos img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 6.5rem;
+      object-fit: contain;
+      background: var(--logo-tile);
+      border-radius: 8px;
+    }
+    @media (prefers-color-scheme: dark) { .logos img { padding: 0.4rem; } }
+
+    /* Footer */
+    footer { margin-top: 3.5rem; font-size: 1.3rem; }
+    footer p { margin: 0 0 0.9rem; }
+    .contacts { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0.5rem 1rem; }
+    footer a { color: var(--ink); text-decoration: none; text-transform: none; }
+    .credit { margin-top: 2.5rem; font-size: 0.95rem; color: var(--muted); }
+    .credit a { color: var(--muted); text-decoration: underline; }
+    footer a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 aria-label="hack night"><span>the</span><span>link<span class="cursor" aria-hidden="true">_</span></span></h1>
+
+    <form class="rsvp" novalidate>
+      <label for="email-top">rsvp</label>
+      <div class="field">
+        <input type="email" id="email-top" name="email" autocomplete="email" inputmode="email" enterkeyhint="send" required placeholder="cnet@uchicago.edu">
+        <button type="submit">send</button>
+      </div>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="details"><time datetime="2027-01-22">fri jan 22</time>   5pm - 8pm   jcl 298</p>
+
+    <div class="copy">
+      <p>Calling all computing and tech enthusiasts! Come plug into community and opportunity at The Link, a relaxed gathering hosted by the Department of Computer Science for anyone interested in computing. All are welcome to hang out and connect at John Crerar Library: share interests, join a project, get some work done, or just chill with friends. And yes, there will be food!</p>
+      <p>This January, we're kicking off the quarter with campus groups joining us to share what they do and how you can get involved. Featuring:</p>
+    </div>
+
+    <!-- EDIT: put logo files in /logos, match filenames, and keep alt text = the group's name -->
+    <ul class="logos">
+      <li><img src="logos/acm.png" alt="UChicago ACM"></li>
+      <li><img src="logos/phoenix-gaming.png" alt="Phoenix Gaming"></li>
+      <li><img src="logos/ai-uchicago.png" alt="AI @ UChicago"></li>
+      <li><img src="logos/dds.webp" alt="Derivatives of Data Science"></li>
+      <li><img src="logos/sacnas.png" alt="Society for the Advancement of Chicanos and Native Americans in Science"></li>
+      <li><img src="logos/grit.png" alt="Graduate Recruitment Initiative Team"></li>
+      <li><img src="logos/sdsl.png" alt="Spatial Data Science Lab"></li>
+    </ul>
+
+    <form class="rsvp" novalidate>
+      <label for="email-bottom">rsvp</label>
+      <div class="field">
+        <input type="email" id="email-bottom" name="email" autocomplete="email" inputmode="email" enterkeyhint="send" required placeholder="cnet@uchicago.edu">
+        <button type="submit">send</button>
+      </div>
+      <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>
+      <p>questions?</p>
+      <div class="contacts">
+        <a href="mailto:borja@uchicago.edu">borja@uchicago.edu</a>
+        <a href="mailto:myzd@uchicago.edu">myzd@uchicago.edu</a>
+      </div>
+      <p class="credit">font: computer says no by christian munk, <a href="https://creativecommons.org/licenses/by-sa/3.0/">cc by-sa 3.0</a></p>
+    </footer>
+  </main>
+
+  <script>
+    // EDIT: paste your Google Form's values here.
+    const CONFIG = {
+      formAction: "https://docs.google.com/forms/d/e/YOUR_FORM_ID/formResponse",
+      emailField: "entry.1234567890"
+    };
+    const SUCCESS = "you're on the list! we'll email you the official rsvp link once it's posted.";
+
+    document.querySelectorAll("form.rsvp").forEach((form) => {
+      const input = form.querySelector('input[type="email"]');
+      const button = form.querySelector("button");
+      const status = form.querySelector(".status");
+      const show = (msg, kind) => { status.textContent = msg; status.className = "status " + (kind || ""); };
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (form.website.value) { show(SUCCESS, "ok"); form.reset(); return; } // spam trap
+
+        input.value = input.value.trim();
+        if (!input.value || !input.checkValidity()) {
+          show("enter a valid email, like cnet@uchicago.edu", "err");
+          input.focus();
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "…";
+        show("");
+
+        try {
+          // Google Forms won't let us read the reply, so a completed request counts as success.
+          await fetch(CONFIG.formAction, {
+            method: "POST",
+            mode: "no-cors",
+            body: new URLSearchParams({ [CONFIG.emailField]: input.value })
+          });
+          show(SUCCESS, "ok");
+          form.reset();
+          input.blur(); // closes the phone keyboard so the message is visible
+        } catch (err) {
+          show("that didn't go through. check your connection and try again.", "err");
+        } finally {
+          button.disabled = false;
+          button.textContent = "send";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
